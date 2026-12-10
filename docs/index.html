@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Готовься к экзамену АТП-23: случайные вопросы, тренировка, экзамен и работа над ошибками.">
+  <title>АТП-23 — экзаменационный тренажёр</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-wash wash-lime"></div>
+    <div class="ambient-wash wash-violet"></div>
+    <div class="ambient-system system-upper"><div class="ambient-rotor"><span class="ambient-ring ring-outer"></span><span class="ambient-ring ring-middle"></span><span class="ambient-ring ring-inner"></span><span class="ambient-bead bead-lime"></span><span class="ambient-bead bead-violet"></span></div></div>
+    <div class="ambient-system system-lower"><div class="ambient-rotor"><span class="ambient-ring ring-outer"></span><span class="ambient-ring ring-middle"></span><span class="ambient-ring ring-inner"></span><span class="ambient-bead bead-lime"></span></div></div>
+    <svg class="ambient-crystal crystal-left" viewBox="0 0 120 140" fill="none"><path d="m60 5 52 30v70l-52 30-52-30V35Zm0 60 52-30M60 65 8 35m52 30v70M34 20l52 30v70"/></svg>
+    <svg class="ambient-crystal crystal-right" viewBox="0 0 120 140" fill="none"><path d="m60 5 52 30v70l-52 30-52-30V35Zm0 60 52-30M60 65 8 35m52 30v70"/></svg>
+    <div class="ambient-center"></div>
+  </div>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div id="app"><main class="boot"><span class="boot-mark">23</span><p>Загрузка вопросов…</p></main></div>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-body"></div></dialog>
+  <noscript>Для работы викторины включите JavaScript в браузере.</noscript>
+</body>
+</html>

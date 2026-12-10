@@ -1,0 +1,222 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Browser QA</title>
+<style>body{font:16px monospace}iframe{border:0;width:1440px;height:1100px}body.capture iframe{position:fixed;inset:0;width:100vw;height:100vh}body.capture #report{display:none}</style>
+<pre id="report">RUNNING</pre><iframe id="site" src="/" title="Проверка викторины"></iframe>
+<script type="module">
+const frame = document.querySelector('iframe');
+const report = document.querySelector('#report');
+const capture = new URLSearchParams(location.search).get('capture');
+if (capture) document.body.className = 'capture';
+const checks = [], errors = [];
+const wait = (fn, label) => new Promise((resolve, reject) => {
+  let tries = 0;
+  const poll = () => { try { if (fn()) return resolve(); } catch {} if (tries++ > 150) return reject(new Error('Timeout: ' + label)); setTimeout(poll, 30); }; poll();
+});
+const doc = () => frame.contentDocument;
+const query = (s) => doc().querySelector(s);
+const click = async (s) => { const el = query(s); if (!el || el.disabled) throw new Error('Unavailable: ' + s); el.click(); await wait(() => !query('.question-area')?.hasAttribute('data-transitioning'), 'question transition'); };
+const state = () => JSON.parse(localStorage.getItem('zachet:session'));
+const assert = (condition, message) => { if (!condition) throw new Error(message); checks.push(message); };
+const input = (value) => { query('#question-count').value = value; query('#question-count').dispatchEvent(new Event('change', { bubbles: true })); };
+const answer = (correct) => { const s = state(), q = s.questions[s.index]; return q.answers.find(a => a.correct === correct).id; };
+async function captureReady() {
+  await new Promise(resolve => setTimeout(resolve, 1000));
+  // Capture settled layout; motion behavior is checked separately in this suite.
+  for (const animation of doc().getAnimations()) { try { animation.finish(); } catch {} }
+  await new Promise(resolve => setTimeout(resolve, 50));
+  throw { capture: true };
+}
+try {
+  await wait(() => query('#question-count'), 'home');
+  frame.contentWindow.addEventListener('error', e => errors.push(e.message));
+  assert(query('#question-count').value === '20', 'Default count is 20');
+  assert(query('.brand').textContent.trim() === 'АТП-23', 'Header uses the group name');
+  assert(doc().title.includes('АТП-23') && !doc().title.includes('Зачёт'), 'Browser title uses the group name');
+  assert(doc().querySelectorAll('.solid-face').length === 6, 'Decorative cube has six spatial faces');
+  assert(frame.contentWindow.getComputedStyle(query('.solid-rotor')).transformStyle === 'preserve-3d', 'Cube uses actual preserved 3D transforms');
+  const rotor = query('.solid-rotor');
+  const depthPanel = query('[data-depth]');
+  const bounds = depthPanel.getBoundingClientRect();
+  depthPanel.dispatchEvent(new PointerEvent('pointermove', { pointerType: 'mouse', clientX: bounds.right - 15, clientY: bounds.top + 40, bubbles: true }));
+  await new Promise(r => setTimeout(r, 280));
+  const reduce = frame.contentWindow.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = frame.contentWindow.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  assert(reduce || !fine ? !depthPanel.hasAttribute('data-depth-active') : !!rotor.style.transform && depthPanel.hasAttribute('data-depth-active'), 'Pointer depth respects motion and input preferences');
+  depthPanel.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'mouse', buttons: 1, bubbles: true }));
+  depthPanel.dispatchEvent(new PointerEvent('pointermove', { pointerType: 'mouse', buttons: 1, clientX: bounds.left + 20, clientY: bounds.top + 30, bubbles: true }));
+  await new Promise(r => setTimeout(r, 30));
+  assert(!depthPanel.style.transform, 'Controls stay stable while dragging or pressing');
+  depthPanel.dispatchEvent(new PointerEvent('pointerout', { pointerType: 'mouse', bubbles: true }));
+  assert(!rotor.style.transform && !depthPanel.hasAttribute('data-depth-active'), 'Leaving the panel restores the stable layout');
+  assert(query('.range-labels').textContent.includes('Все вопросы'), 'Range maximum uses the All questions label');
+  input(999); assert(query('#question-count').value === '156', 'Custom count clamps to pool size');
+  input(-2); assert(query('#question-count').value === '1', 'Custom count clamps to one');
+  for (const width of (capture ? [] : [320, 375, 600, 768, 1024, 1440])) {
+    frame.style.width = width + 'px';
+    await new Promise(r => setTimeout(r, 60));
+    assert(doc().documentElement.scrollWidth <= width, 'Home fits ' + width + 'px' + (doc().documentElement.scrollWidth > width ? ': ' + JSON.stringify([...doc().querySelectorAll('*')].filter(e => e.getBoundingClientRect().right > width + 1).map(e => [e.className, Math.round(e.getBoundingClientRect().right)]).slice(0,15)) : ''));
+  }
+  frame.style.width = capture ? '100vw' : '1440px';
+  if (capture === 'home' || capture === 'dark') { input(20); if (capture === 'dark') await click('[data-action="theme"]'); await captureReady(); }
+  input(3); await click('[data-action="start"]');
+  assert(state().questions.length === 3, 'Training starts with requested count');
+  if (!capture) {
+    for (const [width, height] of [[1440,900], [1280,720], [390,844], [320,568]]) {
+      frame.style.width = width + 'px'; frame.style.height = height + 'px';
+      await new Promise(resolve => setTimeout(resolve, 60));
+      const toolbar = query('.question-actions').getBoundingClientRect();
+      assert(toolbar.top >= 0 && toolbar.bottom <= height + 1, `Action toolbar stays on screen at ${width}x${height}`);
+      assert(doc().documentElement.scrollHeight <= height + 1, `Exam page fits viewport at ${width}x${height}`);
+    }
+  }
+  const persistentCard = query('.question-area');
+  const persistentToolbar = query('.question-actions');
+  const scrollBox = query('.question-scroll');
+  scrollBox.scrollTop = scrollBox.scrollHeight;
+  const readingScroll = scrollBox.scrollTop;
+  const actionBottom = persistentToolbar.getBoundingClientRect().bottom;
+  assert(query('[data-action="check"]').disabled, 'Cannot check an unselected answer');
+  const answerElement = query('[data-action="answer"]');
+  await click(`[data-action="answer"][data-value="${answer(true)}"]`);
+  assert(query('[data-action="answer"]') === answerElement, 'Answer selection preserves existing DOM for transitions');
+  assert(query('.question-scroll').scrollTop === readingScroll, 'Answer selection preserves the reading scroll position');
+  if (capture === 'quiz') await captureReady();
+  await click('[data-action="check"]');
+  assert(!!query('.feedback.success'), 'Correct training feedback appears');
+  assert(query('[data-action="answer"]') === answerElement, 'Checking an answer keeps the question and options mounted');
+  assert(Math.abs(query('.question-actions').getBoundingClientRect().bottom - actionBottom) < 2, 'Feedback does not move the action toolbar');
+  assert(query('.layer-front > span').textContent === '01', 'Question deck displays the current step');
+  assert([...doc().querySelectorAll('.answer')].every(b => b.disabled), 'Checked training answers lock');
+  if (!reduce) {
+    query('[data-action="next"]').click();
+    query('[data-action="next"]').click();
+    assert(state().index === 0, 'Outgoing question remains current until its exit completes');
+    await wait(() => !query('.question-area').hasAttribute('data-transitioning'), 'first transition');
+    assert(state().index === 1, 'Rapid duplicate navigation advances only one question');
+  } else await click('[data-action="next"]');
+  assert(query('.question-area') === persistentCard && query('.question-actions') === persistentToolbar, 'Question transition preserves the card and action toolbar');
+  assert(frame.contentWindow.scrollY === 0 && query('.question-scroll').scrollTop === 0, 'New question starts at the top without moving the document');
+  if (!capture) { frame.style.width = '1440px'; frame.style.height = '1100px'; }
+  await click(`[data-action="answer"][data-value="${answer(false)}"]`); await click('[data-action="check"]');
+  assert(!!query('.feedback.error') && !!query('.answer.correct'), 'Wrong training feedback reveals correct answer');
+  if (capture === 'feedback') await captureReady();
+  await click('[data-action="next"]');
+  await click('[data-action="exit"]'); await click('[data-action="leave-home"]');
+  assert(!!query('[data-action="resume"]'), 'Attempt can be paused');
+  { const previousDocument = doc(); frame.contentWindow.location.reload(); await wait(() => doc() !== previousDocument, 'document reload'); }
+  await wait(() => query('[data-action="resume"]'), 'reload resume');
+  await click('[data-action="resume"]');
+  assert(state().index === 2 && Object.keys(state().answers).length === 2, 'Reload restores position and answers');
+  await click('[data-action="next"]');
+  assert(query('#dialog').open, 'Finish confirms unanswered questions');
+  await click('[data-action="confirm-finish"]');
+  assert(query('.score-ring strong').textContent === '33%', 'Results percentage includes skipped questions');
+  assert(query('.score-live').dataset.value === '33', 'Animated score targets the exact result');
+  assert(!!query('.result-distribution'), 'Results include the answer distribution');
+  await new Promise(resolve => setTimeout(resolve, 900));
+  assert(query('.score-live').textContent === '33', 'Visual score counter settles at the exact percentage');
+  assert([...doc().querySelectorAll('.metric strong')].slice(0,3).map(n => n.textContent).join(',') === '1,1,1', 'Correct, wrong and skipped counters are exact');
+  for (const metric of doc().querySelectorAll('.metric')) {
+    const sheen = metric.querySelector('.surface-glint');
+    const previousDisplay = sheen.style.display;
+    sheen.style.display = 'block'; // Measure the desktop effect even when headless advertises a coarse pointer.
+    const cardBox = metric.getBoundingClientRect(), sheenBox = sheen.getBoundingClientRect();
+    assert(Math.abs(sheenBox.height - cardBox.height) < 2 && Math.abs(sheenBox.width - cardBox.width) < 2, 'Metric reflection covers the entire card ' + JSON.stringify({card:[cardBox.width,cardBox.height],glint:[sheenBox.width,sheenBox.height],row:frame.contentWindow.getComputedStyle(sheen).gridRow}));
+    sheen.style.display = previousDisplay;
+  }
+  assert(doc().querySelectorAll('.review-item').length === 2, 'Default review contains mistakes and skips');
+  await click('[data-action="filter"][data-value="all"]');
+  assert(doc().querySelectorAll('.review-item').length === 3, 'All answers review works');
+  await click('.review-item summary');
+  assert(query('.review-item').open, 'Answer details expand');
+  for (const width of (capture ? [] : [320, 375, 768, 1440])) {
+    frame.style.width = width + 'px'; await new Promise(r => setTimeout(r, 50));
+    assert(doc().documentElement.scrollWidth <= width, 'Results fit ' + width + 'px' + (doc().documentElement.scrollWidth > width ? ': ' + JSON.stringify([...doc().querySelectorAll('*')].filter(e => e.getBoundingClientRect().right > width + 1).map(e => [e.className, Math.round(e.getBoundingClientRect().right)]).slice(0,15)) : ''));
+  }
+  if (capture === 'results') await captureReady();
+  await click('[data-action="history"]');
+  const retryButton = query('.history-summary > .button');
+  doc().dispatchEvent(new KeyboardEvent('keydown', { key: 'Shift', bubbles: true }));
+  retryButton.dispatchEvent(new PointerEvent('pointermove', { pointerType: 'mouse', bubbles: true }));
+  assert(doc().documentElement.dataset.input === 'pointer', 'Moving the mouse restores motion after keyboard use');
+  const retryStyle = frame.contentWindow.getComputedStyle(retryButton);
+  assert(reduce || (retryStyle.transitionProperty.includes('border-radius') && retryStyle.transitionDuration.split(',').some(d => parseFloat(d) > 0)), 'Mistake practice button retains its rounded-corner transition');
+  if (!reduce) {
+    const restRadius = parseFloat(frame.contentWindow.getComputedStyle(retryButton).borderTopLeftRadius);
+    const visibleCap = retryButton.getBoundingClientRect().height / 2;
+    assert(restRadius <= visibleCap + .5, 'Resting button radius matches its visible curve');
+    retryButton.style.borderRadius = '17px';
+    frame.contentWindow.getComputedStyle(retryButton).borderTopLeftRadius;
+    const entering = retryButton.getAnimations().filter(a => a.transitionProperty?.includes('radius'));
+    assert(entering.length > 0, 'Rounded corners animate when hover starts');
+    for (const animation of entering) { animation.pause(); animation.currentTime = Number(animation.effect.getTiming().duration) / 2; }
+    const enterMid = parseFloat(frame.contentWindow.getComputedStyle(retryButton).borderTopLeftRadius);
+    assert(enterMid > 17 && enterMid < restRadius, 'Hover entry has a visible intermediate curve');
+    for (const animation of entering) animation.finish();
+    await new Promise(resolve => setTimeout(resolve, 30));
+    retryButton.style.removeProperty('border-radius');
+    frame.contentWindow.getComputedStyle(retryButton).borderTopLeftRadius;
+    const leaving = retryButton.getAnimations().filter(a => a.transitionProperty?.includes('radius'));
+    assert(leaving.length > 0, 'Rounded corners animate when hover ends');
+    for (const animation of leaving) { animation.pause(); animation.currentTime = Number(animation.effect.getTiming().duration) / 2; }
+    const leaveMid = parseFloat(frame.contentWindow.getComputedStyle(retryButton).borderTopLeftRadius);
+    assert(leaveMid > 17 && leaveMid < restRadius && leaveMid < visibleCap, 'Hover exit visibly interpolates instead of instantly clipping to a pill');
+    for (const animation of leaving) animation.finish();
+  }
+  assert(!!query('.trend-sheen') && !!query('.trend-halo'), 'History chart includes its ambient line and latest-point effects');
+  await click('[data-action="history-detail"][data-value="0"]');
+  await click('[data-action="retry-wrong"]');
+  assert(state().questions.length === 2 && state().mode === 'training', 'Retry starts only wrong and skipped questions');
+  for (let i = 0; i < 2; i++) { await click(`[data-action="answer"][data-value="${answer(true)}"]`); await click('[data-action="check"]'); await click('[data-action="next"]'); }
+  assert(JSON.parse(localStorage.getItem('zachet:mistakes')).length === 0, 'Correct retries clear the mistake pool');
+  await click('[data-action="history"]');
+  assert(doc().querySelectorAll('.history-item').length === 2, 'History retains both completed attempts');
+  assert(doc().querySelectorAll('.trend-point').length === 2, 'History chart uses one point per real saved attempt');
+  if (capture === 'history') await captureReady();
+  await click('[data-action="history-detail"]');
+  assert(!!query('.results-page'), 'History opens a complete answer review');
+  await click('[data-action="home"]'); input(2); const modePanel = query('.mode-panel'); await click('[data-action="mode"][data-value="exam"]'); assert(query('.mode-panel') === modePanel, 'Mode selection preserves the panel and focus'); await click('[data-action="start"]');
+  await click(`[data-action="answer"][data-value="${answer(false)}"]`);
+  assert(!query('.feedback') && !query('.answer.correct'), 'Exam does not reveal correctness');
+  await click('[data-action="next"]'); await click(`[data-action="answer"][data-value="${answer(true)}"]`);
+  await click('[data-action="previous"]');
+  assert(!!query('.answer.chosen'), 'Exam preserves choices when navigating back');
+  const changed = answer(true); await click(`[data-action="answer"][data-value="${changed}"]`);
+  assert(state().answers[state().questions[0].id] === changed, 'Exam answer can be changed');
+  frame.style.width = '375px'; await new Promise(r => setTimeout(r, 50));
+  assert(doc().documentElement.scrollWidth <= 375, 'Long question fits mobile');
+  await click('[data-action="show-map"]');
+  assert(query('#dialog').open && doc().querySelectorAll('.dialog-question-map .map-item').length === 2, 'Mobile question navigation remains accessible in its dialog');
+  await click('#dialog [data-action="finish"]');
+  assert(query('.score-ring strong').textContent === '100%', 'Exam evaluates all answers at finish');
+  await click('[data-action="theme"]'); assert(doc().documentElement.dataset.theme === 'dark', 'Dark theme applies');
+  await click('[data-action="home"]'); { const previousDocument = doc(); frame.contentWindow.location.reload(); await wait(() => doc() !== previousDocument, 'document reload'); }
+  await wait(() => query('#question-count'), 'theme reload');
+  assert(doc().documentElement.dataset.theme === 'dark', 'Theme survives reload');
+  await click('[data-action="theme"]');
+  input(1); await click('[data-action="start"]');
+  doc().dispatchEvent(new KeyboardEvent('keydown', { key: '2', bubbles: true }));
+  assert(!!query('.answer.chosen'), 'Number key selects an answer');
+  doc().activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+  assert(!!query('.feedback'), 'Enter checks the selected answer');
+  assert(doc().getAnimations().length === 0, 'Keyboard interactions do not start motion');
+  await click('[data-action="next"]');
+  await click('[data-action="home"]'); input(156); await click('[data-action="start"]');
+  assert(doc().querySelectorAll('.map-item').length === 156, 'Full pool renders all 156 navigation targets');
+  await click('[data-action="jump"][data-value="155"]');
+  assert(state().index === 155, 'Can navigate to the final question of the full pool');
+  await click('[data-action="exit"]'); await click('[data-action="leave-home"]');
+  await click('[data-action="discard"]'); await click('[data-action="confirm-discard"]');
+  assert(!localStorage.getItem('zachet:session'), 'Discard removes only the unfinished session');
+  localStorage.setItem('zachet:session', '{broken');
+  { const previousDocument = doc(); frame.contentWindow.location.reload(); await wait(() => doc() !== previousDocument, 'corrupt reload'); }
+  await wait(() => query('#question-count'), 'corrupt session recovery');
+  assert(!query('[data-action="resume"]'), 'Malformed saved progress recovers to a working home');
+  if (frame.contentWindow.matchMedia('(prefers-reduced-motion: reduce)').matches) assert(doc().getAnimations().length === 0, 'Reduced motion disables spatial animations');
+  assert(errors.length === 0, 'No browser JavaScript errors');
+  report.textContent = JSON.stringify({ status: 'PASS', checks }, null, 2);
+  document.title = 'PASS — ' + checks.length + ' browser checks';
+} catch (error) {
+  if (error.capture) { report.textContent = 'CAPTURE READY'; document.title = 'CAPTURE READY'; }
+  else { report.textContent = JSON.stringify({ status: 'FAIL', error: error.message, checks, errors }, null, 2); document.title = 'FAIL — ' + error.message; }
+}
+</script></html>
