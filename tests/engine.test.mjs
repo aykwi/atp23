@@ -1,8 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createSession, getStats, isCorrect, shuffle, validSession } from '../engine.js';
+import { createSession, getStats, isCorrect, shuffle, validSession, poolQuestions, sessionPool } from '../engine.js';
 const pool = JSON.parse(readFileSync(new URL('../questions.json', import.meta.url)));
+
+const newPool = JSON.parse(readFileSync(new URL('../questions-zhanekeshova.json', import.meta.url)));
+const catalog = [...pool, ...newPool];
 
 test('all 156 imported questions have five unique options and exactly one marked answer', () => {
   assert.equal(pool.length, 156);
@@ -62,4 +65,40 @@ test('saved attempts reject tampered content, invalid selections, and duplicates
   const malformed = createSession(pool, 1);
   malformed.questions = [null];
   assert.equal(validSession(malformed, pool), false);
+});
+
+test('new pool preserves all 70 marked questions and variable answer counts', () => {
+  assert.equal(newPool.length, 70);
+  assert.deepEqual([1, 2, 3].map(part => newPool.filter(q => q.sourcePart === part).length), [30, 30, 10]);
+  assert.equal(new Set(catalog.map(q => q.id)).size, 226);
+  assert.deepEqual([...new Set(newPool.map(q => q.answers.length))].sort(), [3, 4, 5]);
+  for (const q of newPool) {
+    assert.equal(q.pool, 'zhanekeshova');
+    assert.ok(q.text && !/^\d+\./.test(q.text));
+    assert.equal(q.answers.filter(a => a.correct).length, 1);
+    assert.ok(q.answers.every(a => a.text));
+  }
+});
+test('pool selection limits sessions and all questions combines both sources', () => {
+  for (const [id, count] of [['fazolaeva', 156], ['zhanekeshova', 70], ['all', 226]]) {
+    const selected = poolQuestions(catalog, id);
+    const attempt = createSession(selected, 999, 'exam', id);
+    assert.equal(attempt.questions.length, count);
+    assert.equal(sessionPool(attempt), id);
+    assert.ok(validSession(attempt, catalog));
+    assert.equal(new Set(attempt.questions.map(q => q.id)).size, count);
+  }
+  const mixed = createSession(catalog, 226);
+  assert.equal(sessionPool(mixed), 'all');
+  assert.equal(new Set(mixed.questions.map(q => q.pool)).size, 2);
+});
+test('legacy attempts survive pool metadata migration and pool tampering is rejected', () => {
+  const legacy = createSession(pool, 4);
+  delete legacy.poolId;
+  legacy.questions.forEach(q => delete q.pool);
+  assert.ok(validSession(legacy, catalog));
+  assert.equal(sessionPool(legacy), 'fazolaeva');
+  const attempt = createSession(newPool, 3);
+  attempt.poolId = 'fazolaeva';
+  assert.equal(validSession(attempt, catalog), false);
 });

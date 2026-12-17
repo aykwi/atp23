@@ -6,10 +6,19 @@ export function shuffle(items, random = Math.random) {
   }
   return result;
 }
-export function createSession(pool, count, mode = 'training') {
+export const QUESTION_POOLS = { fazolaeva: 'Фазолаева Г.', zhanekeshova: 'Жанекешова Г.', all: 'Все вопросы' };
+export function questionPool(question) { return question.pool ?? 'fazolaeva'; }
+export function poolQuestions(questions, poolId) { return questions.filter(q => poolId === 'all' || questionPool(q) === poolId); }
+export function sessionPool(session) {
+  if (Object.hasOwn(QUESTION_POOLS, session.poolId)) return session.poolId;
+  const ids = new Set(session.questions.map(questionPool));
+  return ids.size === 1 ? [...ids][0] : 'all';
+}
+export function createSession(pool, count, mode = 'training', poolId = sessionPool({ questions: pool })) {
   return {
     version: 1,
     mode,
+    poolId,
     startedAt: Date.now(),
     elapsed: 0,
     index: 0,
@@ -31,11 +40,13 @@ export function validSession(value, pool) {
   if (!value || value.version !== 1 || !['training', 'exam'].includes(value.mode) || !Array.isArray(value.questions) || !value.questions.length || value.questions.length > pool.length) return false;
   if (!Number.isFinite(value.elapsed) || value.elapsed < 0 || !Number.isInteger(value.index) || value.index < 0 || value.index >= value.questions.length) return false;
   if (!value.answers || !value.checked || typeof value.answers !== 'object' || typeof value.checked !== 'object') return false;
+  if (value.poolId !== undefined && !Object.hasOwn(QUESTION_POOLS, value.poolId)) return false;
   const ids = new Set();
   return value.questions.every(q => {
     if (!q || typeof q !== 'object') return false;
     const original = pool.find(p => p.id === q.id);
     if (!original || ids.has(q.id) || q.text !== original.text || !Array.isArray(q.answers) || q.answers.length !== original.answers.length) return false;
+    if (questionPool(q) !== questionPool(original) || (value.poolId && value.poolId !== 'all' && questionPool(original) !== value.poolId)) return false;
     ids.add(q.id);
     if (q.answers.some(a => !a || typeof a !== 'object')) return false;
     const answerIds = new Set(q.answers.map(a => a.id));

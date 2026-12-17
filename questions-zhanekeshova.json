@@ -1,0 +1,2352 @@
+[
+  {
+    "id": 157,
+    "text": "Воздействия, выводящие объект из равновесия",
+    "answers": [
+      {
+        "id": 0,
+        "text": "возмущение",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "выходные параметры",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "режимные параметры",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "управляющие воздействия",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "входные воздействия",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 1
+  },
+  {
+    "id": 158,
+    "text": "Совокупность сведений о потоках и массивах информации, характеризующих состояние АТК",
+    "answers": [
+      {
+        "id": 0,
+        "text": "информационное обеспечение",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "программное обеспечение",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "метрологическое обеспечение",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "технологическое обеспечение",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "техническое обеспечение",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 2
+  },
+  {
+    "id": 159,
+    "text": "Окружность, разделенная горизонтальной линией с буквенным обозначением в верхней части MR",
+    "answers": [
+      {
+        "id": 0,
+        "text": "влажности «на щите», регистрирующий",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "массы «на щите», регулирующий",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "массу записывает «на щите»",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "масса «на щите», регистрирующий",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "прибор для измерения массы",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 3
+  },
+  {
+    "id": 160,
+    "text": "Безотказность, ремонтопригодность, долговечность",
+    "answers": [
+      {
+        "id": 0,
+        "text": "показатели надежности САУ",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "требования к линиям связи",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "характеристика ТОУ",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "показатели ППР",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "экономический фактор САУ",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 4
+  },
+  {
+    "id": 161,
+    "text": "Датчик вторичный прибор",
+    "answers": [
+      {
+        "id": 0,
+        "text": "схема САР",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "схема АСУП",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "схема каналов регулирования",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "мнемосхема в операторском пункте",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "схема централизованного контроля",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 5
+  },
+  {
+    "id": 162,
+    "text": "Свойство системы сохранять работоспособность до предельного состояния",
+    "answers": [
+      {
+        "id": 0,
+        "text": "долговечность",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "срок службы",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "ремонтопригодность",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "срок гарантии",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "безотказность",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 6
+  },
+  {
+    "id": 163,
+    "text": "Основной метод повышения надежности",
+    "answers": [
+      {
+        "id": 0,
+        "text": "резервирование",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "коммутация",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "сигнализирование",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "демонтаж",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "эксплуатация",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 7
+  },
+  {
+    "id": 164,
+    "text": "На входе регулятора формируется управляемый сигнал, который подается на",
+    "answers": [
+      {
+        "id": 0,
+        "text": "исполнительный механизм",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "вторичный прибор",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "датчик",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "щит",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "регулирующий орган",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 8
+  },
+  {
+    "id": 165,
+    "text": "Основной выходной параметр дробильной машины",
+    "answers": [
+      {
+        "id": 0,
+        "text": "гранулометрический состав",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "расход материала",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "производительность",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "скорость вращения барабана",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "мощность",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 9
+  },
+  {
+    "id": 166,
+    "text": "Магнитная сепарация бывает",
+    "answers": [
+      {
+        "id": 0,
+        "text": "сухая и мокрая",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "мокрая и влажная",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "мелкая и крупная",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "сухая и влажная",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "сырая и полусырая",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 10
+  },
+  {
+    "id": 167,
+    "text": "Цель деятельности современного предприятия",
+    "answers": [
+      {
+        "id": 0,
+        "text": "поставка высококачественной продукции при минимальных затратах",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "классификация методических материалов",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "разработка общесоюзных и локальных систем",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "внесение изменения и контроль за данными",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "хранение и накопление информации",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 11
+  },
+  {
+    "id": 168,
+    "text": "Вентиляционные системы в зависимости от выполняемых функций различают",
+    "answers": [
+      {
+        "id": 0,
+        "text": "приточные и вытяжные системы",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "водные системы",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "воздушные системы",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "проточные системы",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "совмещенные и вытяжные системы",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 12
+  },
+  {
+    "id": 169,
+    "text": "При применении технологических характеристик оборудования возникают",
+    "answers": [
+      {
+        "id": 0,
+        "text": "внутренние возмущения",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "изменения выходных параметров",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "внешние возмущения на ТОУ",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "остановка агрегата",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "изменение режимных параметров",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 13
+  },
+  {
+    "id": 170,
+    "text": "Буквенное обозначение амперметра",
+    "answers": [
+      {
+        "id": 0,
+        "text": "PA",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "PR",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "PW",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "PI",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "LM",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 14
+  },
+  {
+    "id": 171,
+    "text": "Маркировка цепей контроля",
+    "answers": [
+      {
+        "id": 0,
+        "text": "201-400",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "0-100",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "401",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "1-100",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "101-200",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 15
+  },
+  {
+    "id": 172,
+    "text": "Последовательность чтения электрических схем начинают",
+    "answers": [
+      {
+        "id": 0,
+        "text": "с общего ознакомления со схемой и с перечнем элементов",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "с изучения отдельной цепи каждого приемника",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "составляют диаграммы переключений контактов",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "с определения системы питания электродвигателей",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "устанавливают поведения схемы при частичном внезапном отключении питания",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 16
+  },
+  {
+    "id": 173,
+    "text": "Двигатели",
+    "answers": [
+      {
+        "id": 0,
+        "text": "M",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "O",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "CL",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "KT",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "R",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 17
+  },
+  {
+    "id": 174,
+    "text": "Кибернетика - это",
+    "answers": [
+      {
+        "id": 0,
+        "text": "моделирование в автоматике самоприспосабливающихся систем живых организмов",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "автоматизация электроприводов горных машин",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "моделирование в живой природе",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "автоматизация процессов",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "транспортные системы",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 18
+  },
+  {
+    "id": 175,
+    "text": "На схемах автоматизации F, M, L, Е",
+    "answers": [
+      {
+        "id": 0,
+        "text": "расход, влажность, уровень, электрическая величина",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "давление, вязкость, состав",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "скорость, влажность, время",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "радиоактивность, уровень",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "расход, масса, плотность",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 19
+  },
+  {
+    "id": 176,
+    "text": "Устройство с буквенным обозначением ТС",
+    "answers": [
+      {
+        "id": 0,
+        "text": "регулятор температуры",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "прибор перепада температур",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "регулятор расхода",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "прибор регистрирующий",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "показывающий манометр",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 20
+  },
+  {
+    "id": 177,
+    "text": "При уменьшении подачи воздуха на горелки обжиговой машины",
+    "answers": [
+      {
+        "id": 0,
+        "text": "горение ухудшится",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "машина отключится",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "ничего не изменится",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "горение улучшится",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "клапан закроется",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 21
+  },
+  {
+    "id": 178,
+    "text": "Химическая, биологическая, термическая обработка применяется",
+    "answers": [
+      {
+        "id": 0,
+        "text": "для очистки сточных вод",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "для обезвреживания выбросов",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "для обработки реагентов",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "для очистки воды на ТЭЦ",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "для очистки газов",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 22
+  },
+  {
+    "id": 179,
+    "text": "Первая буква в графическом условном обозначении прибора, показывает",
+    "answers": [
+      {
+        "id": 0,
+        "text": "измеряемую величину",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "вид регулирования",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "вид сигнализации",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "функциональные признаки",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "характеристику работы",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 23
+  },
+  {
+    "id": 180,
+    "text": "Типы уравновешенных мостов выпускаемые промышленностью",
+    "answers": [
+      {
+        "id": 0,
+        "text": "лабораторные и технические",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "технические с дистанционным управлением",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "технические с ручной компенсацией",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "лабораторные и дистанционные",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "технические и промышленные",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 24
+  },
+  {
+    "id": 181,
+    "text": "По степени централизации системы автоматики подразделяют",
+    "answers": [
+      {
+        "id": 0,
+        "text": "на централизованные, децентрализованные и смешанные",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "на общие и цеховые",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "на замкнутые и разомкнутые",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "на прямого управления",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "на цифровые и аналоговые",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 25
+  },
+  {
+    "id": 182,
+    "text": "Технический документ проекта автоматизации, определяющий правила монтажа САУ",
+    "answers": [
+      {
+        "id": 0,
+        "text": "монтажная схема",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "структурная схема",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "схема на плане",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "функциональная схема",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "принципиальная схема",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 26
+  },
+  {
+    "id": 183,
+    "text": "Назначение систем предупредительной автоматической сигнализации",
+    "answers": [
+      {
+        "id": 0,
+        "text": "извещает обслуживающий персонал о режимах или отключении",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "извещает об отклонениях состава",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "извещает о влажности",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "извещает о перегрузках",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "извещает о частоте вращения",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 27
+  },
+  {
+    "id": 184,
+    "text": "Автоматический контроль технологических параметров осуществляется",
+    "answers": [
+      {
+        "id": 0,
+        "text": "измерительными приборами",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "АСУТП",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "оператором",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "блоком сравнения",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "усилителем",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 28
+  },
+  {
+    "id": 185,
+    "text": "Свойство системы сохранять работоспособность до предельного состояния",
+    "answers": [
+      {
+        "id": 0,
+        "text": "долговечность",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "ремонтопригодность",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "надежность",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "срок гарантии",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "безотказность",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 29
+  },
+  {
+    "id": 186,
+    "text": "T, V, W, S в обозначении прибора на функциональной схеме",
+    "answers": [
+      {
+        "id": 0,
+        "text": "температура, вязкость, масса, скорость",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "температура, скорость, объем",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "напряжение, энергия",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "время, объем, скорость",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "время, масса, толщина",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 1,
+    "sourceNumber": 30
+  },
+  {
+    "id": 187,
+    "text": "Окружность с буквенное обозначение прибора PDI",
+    "answers": [
+      {
+        "id": 0,
+        "text": "дифманометр \"по месту\" показывающий",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "измеряет мощность",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "дифманометр «на щите»",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "прибор температуры",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "манометр «на щите»",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 1
+  },
+  {
+    "id": 188,
+    "text": "Увеличение количества в схеме устройств автоматически сделает схему",
+    "answers": [
+      {
+        "id": 0,
+        "text": "менее надежной",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "более надежной",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "неработоспособной",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "долговечной",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "неремонтно пригодной",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 2
+  },
+  {
+    "id": 189,
+    "text": "Электрические исполнительные механизмы подразделяются",
+    "answers": [
+      {
+        "id": 0,
+        "text": "на многооборотные и однооборотные",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "на высоковольтные и низковольтные",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "на сложные и простые",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "на реверсивные и нереверсивные",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "на электромагнитные",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 3
+  },
+  {
+    "id": 190,
+    "text": "В аварийной световой сигнализации отдается предпочтение цвет",
+    "answers": [
+      {
+        "id": 0,
+        "text": "красный",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "желтый",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "белый",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "зеленый",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "синий",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 4
+  },
+  {
+    "id": 191,
+    "text": "Магнитные оси обмоток вращающихся трансформаторов расположены",
+    "answers": [
+      {
+        "id": 0,
+        "text": "взаимно перпендикулярно",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "взаимно последовательно",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "под углом 60",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "под углом 30",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "взаимно параллельно",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 5
+  },
+  {
+    "id": 192,
+    "text": "Датчик - это элемент автоматики",
+    "answers": [
+      {
+        "id": 0,
+        "text": "измеряющий параметр и преобразующий его в сигнал",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "сигнализирующий о процессе",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "усиливающий сигнал",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 6
+  },
+  {
+    "id": 193,
+    "text": "Отношение абсолютной погрешности к номинальному значению в %",
+    "answers": [
+      {
+        "id": 0,
+        "text": "приведенная погрешность",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "абсолютная погрешность",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "чувствительность",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "вариация",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "относительная погрешность",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 7
+  },
+  {
+    "id": 194,
+    "text": "Минимальная величина на входе, вызывающая изменение выходной величины",
+    "answers": [
+      {
+        "id": 0,
+        "text": "порог чувствительности",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "погрешность",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "вариация",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "зона нечувствительности",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "коэффициент стабилизации",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 8
+  },
+  {
+    "id": 195,
+    "text": "Тип термометра сопротивления",
+    "answers": [
+      {
+        "id": 0,
+        "text": "ТСП",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "ΤΠΠ",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "TXK",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "MMT",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "KMT",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 9
+  },
+  {
+    "id": 196,
+    "text": "Недостаток в работе контактных датчиков",
+    "answers": [
+      {
+        "id": 0,
+        "text": "обгорание контактов",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "простота конструкции",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "влияние магнитных полей",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "нестабильность характеристик",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "влияние температуры",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 10
+  },
+  {
+    "id": 197,
+    "text": "Физическое явление в основе термопары",
+    "answers": [
+      {
+        "id": 0,
+        "text": "термоэлектрический эффект",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "закон электромагнитной индукции",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "тензоэффект",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "пьезоэффект",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "односторонняя проводимость",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 11
+  },
+  {
+    "id": 198,
+    "text": "Пневматические регуляторы образуют систему",
+    "answers": [
+      {
+        "id": 0,
+        "text": "Старт",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "Каскад - 2",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "Контур - 2",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "Каскад",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "Контур",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 12
+  },
+  {
+    "id": 199,
+    "text": "Номинальный крутящий момент на выходном валу относится к",
+    "answers": [
+      {
+        "id": 0,
+        "text": "характеристикам исполнительных механизмов",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "полному ходу вала",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "времени полного хода",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 13
+  },
+  {
+    "id": 200,
+    "text": "Сопротивление термистора изменяется под воздействием",
+    "answers": [
+      {
+        "id": 0,
+        "text": "температуры",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "линейного перемещения",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "давления",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "емкости",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "скорости",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 14
+  },
+  {
+    "id": 201,
+    "text": "Принцип действия электромагнитного реле основан на",
+    "answers": [
+      {
+        "id": 0,
+        "text": "воздействии магнитного поля на подвижный элемент",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "тензометрическом эффекте",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "электромагнитной индукции",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "пьезоэлектрическом эффекте",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "компенсации потоков",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 15
+  },
+  {
+    "id": 202,
+    "text": "Геркон - это",
+    "answers": [
+      {
+        "id": 0,
+        "text": "магнитоуправляемое реле",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "поляризованное реле",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "электротепловое реле",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "реле переменного тока",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "нейтральное реле",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 16
+  },
+  {
+    "id": 203,
+    "text": "В герконах баллон заполняется",
+    "answers": [
+      {
+        "id": 0,
+        "text": "инертным газом",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "жидкостью",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "углекислым газом",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "кислородом",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "толуолом",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 17
+  },
+  {
+    "id": 204,
+    "text": "В реле переменного тока для уменьшения вихревых токов",
+    "answers": [
+      {
+        "id": 0,
+        "text": "магнитопровод из тонких листов электротехнической стали",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "изолируют контакты",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "экранируют реле",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "короткозамкнутый виток",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "серебряное покрытие",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 18
+  },
+  {
+    "id": 205,
+    "text": "Основным элементом магнитного усилителя является",
+    "answers": [
+      {
+        "id": 0,
+        "text": "катушка индуктивности с ферромагнитным сердечником",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "конденсаторная батарея",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "выпрямительный диод",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "тиристор",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "транзистор",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 19
+  },
+  {
+    "id": 206,
+    "text": "Периодичность проведения вводного инструктажа",
+    "answers": [
+      {
+        "id": 0,
+        "text": "один раз при приёме на работу",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "один раз в год",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "раз в 6 месяцев",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "раз в 3 месяца",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "каждый месяц",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 20
+  },
+  {
+    "id": 207,
+    "text": "При изменении технологического процесса необходимо проведение",
+    "answers": [
+      {
+        "id": 0,
+        "text": "внепланового инструктажа",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "повторного инструктажа",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "целевого инструктажа",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "вводного инструктажа",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "первичного инструктажа",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 21
+  },
+  {
+    "id": 208,
+    "text": "При издании новых правил и норм проводится",
+    "answers": [
+      {
+        "id": 0,
+        "text": "внеплановый инструктаж",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "вводный инструктаж",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "повторный инструктаж",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "целевой инструктаж",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "первичный инструктаж",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 22
+  },
+  {
+    "id": 209,
+    "text": "В наряде-допуске фиксируется проведение",
+    "answers": [
+      {
+        "id": 0,
+        "text": "целевого инструктажа",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "повторного инструктажа",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "внепланового инструктажа",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "первичного инструктажа",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "вводного инструктажа",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 23
+  },
+  {
+    "id": 210,
+    "text": "Проходя через тело человека, электрический ток оказывает",
+    "answers": [
+      {
+        "id": 0,
+        "text": "термическое, электролитическое, биологическое действие",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "физическое, химическое",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "механическое, биологическое",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "механическое, химическое",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "биологическое, механическое",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 24
+  },
+  {
+    "id": 211,
+    "text": "При проведении искусственного дыхания за одну минуту выполняют",
+    "answers": [
+      {
+        "id": 0,
+        "text": "10-12 вдуваний",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "120 вдуваний",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "4-5 вдуваний",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "60 вдуваний",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "5-10 вдуваний",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 25
+  },
+  {
+    "id": 212,
+    "text": "Природные ресурсы делятся",
+    "answers": [
+      {
+        "id": 0,
+        "text": "на исчерпаемые и неисчерпаемые",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "на исчисляемые и неисчисляемые",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "на минеральные и органические",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "на растительный и животный мир",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "на возобновимые",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 26
+  },
+  {
+    "id": 213,
+    "text": "Аппарат для очистки воздуха инерционного типа",
+    "answers": [
+      {
+        "id": 0,
+        "text": "инерционный пылеуловитель",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "вихревой пылеуловитель",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "пылеосадительная камера",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "батарейный циклон",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "динамический пылеуловитель",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 27
+  },
+  {
+    "id": 214,
+    "text": "Метод очистки сточных вод при помощи пористых перегородок",
+    "answers": [
+      {
+        "id": 0,
+        "text": "фильтрование",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "отстаивание",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "флотация",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "коагуляция",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "кристаллизация",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 28
+  },
+  {
+    "id": 215,
+    "text": "К механическому повреждению органов слуха приводит уровень",
+    "answers": [
+      {
+        "id": 0,
+        "text": "более 120 дБ",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "30-50 дБ",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "45-80 дБ",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "более 80 дБ",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "15-45 дБ",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 29
+  },
+  {
+    "id": 216,
+    "text": "Частота вибрации опасная для внутренних органов",
+    "answers": [
+      {
+        "id": 0,
+        "text": "6-9 Гц",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "2-5 Гц",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "10-20 Гц",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "17-25 Гц",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "30-40 Гц",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 2,
+    "sourceNumber": 30
+  },
+  {
+    "id": 217,
+    "text": "Источники электромагнитных полей",
+    "answers": [
+      {
+        "id": 0,
+        "text": "высоковольтные ЛЭП, индукторы, конденсаторы",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "электрическая дуга",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "квантовые генераторы",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "ядерные реакторы",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "газоразрядные источники",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 3,
+    "sourceNumber": 1
+  },
+  {
+    "id": 218,
+    "text": "Средства тушения пожара",
+    "answers": [
+      {
+        "id": 0,
+        "text": "первичные, передвижные, стационарные",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "вторичные, дополнительные",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "основные, первичные",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "стационарные, передвижные",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 3,
+    "sourceNumber": 2
+  },
+  {
+    "id": 219,
+    "text": "Водой можно тушить",
+    "answers": [
+      {
+        "id": 0,
+        "text": "деревянные конструкции",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "металлический натрий",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "карбид кальция",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "электроустановки",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "щелочные металлы",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 3,
+    "sourceNumber": 3
+  },
+  {
+    "id": 220,
+    "text": "К причинам пожаров электрического характера относятся",
+    "answers": [
+      {
+        "id": 0,
+        "text": "искрение от нарушения изоляции",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "устройство отопления",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "неосторожность с огнем",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "нарушение техпроцесса",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "самовоспламенение",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 3,
+    "sourceNumber": 4
+  },
+  {
+    "id": 221,
+    "text": "Осмотр стропов проводят",
+    "answers": [
+      {
+        "id": 0,
+        "text": "через каждые 10 дней",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "через 6 месяцев",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "через 20 дней",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "через 3 месяца",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "через 1 месяц",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 3,
+    "sourceNumber": 5
+  },
+  {
+    "id": 222,
+    "text": "Динамическое испытание проводят грузом, превышающим номинальный",
+    "answers": [
+      {
+        "id": 0,
+        "text": "на 10%",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "на 15%",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "на 50%",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "на 60%",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "на 30%",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 3,
+    "sourceNumber": 6
+  },
+  {
+    "id": 223,
+    "text": "В конвейерных галереях проход между конвейерами шириной",
+    "answers": [
+      {
+        "id": 0,
+        "text": "не менее 0,7 м",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "не нормируется",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "не менее 0,4 м",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "не менее 0,6 м",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "не менее 1 м",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 3,
+    "sourceNumber": 7
+  },
+  {
+    "id": 224,
+    "text": "Условия труда без вредных факторов называются",
+    "answers": [
+      {
+        "id": 0,
+        "text": "безопасные условия труда",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "нормальные условия",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "безвредные условия",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "вредные условия",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "опасные условия",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 3,
+    "sourceNumber": 8
+  },
+  {
+    "id": 225,
+    "text": "Опасный производственный фактор может привести к",
+    "answers": [
+      {
+        "id": 0,
+        "text": "временной или стойкой утрате трудоспособности или смерти",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "заболеванию потомства",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "снижению трудоспособности",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "отрицательному влиянию",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 3,
+    "sourceNumber": 9
+  },
+  {
+    "id": 226,
+    "text": "Принцип действия циклона основан на",
+    "answers": [
+      {
+        "id": 0,
+        "text": "центробежных силах",
+        "correct": true
+      },
+      {
+        "id": 1,
+        "text": "электрических силах",
+        "correct": false
+      },
+      {
+        "id": 2,
+        "text": "инерционных силах",
+        "correct": false
+      },
+      {
+        "id": 3,
+        "text": "гравитационных силах",
+        "correct": false
+      },
+      {
+        "id": 4,
+        "text": "диффузионных силах",
+        "correct": false
+      }
+    ],
+    "pool": "zhanekeshova",
+    "sourcePart": 3,
+    "sourceNumber": 10
+  }
+]

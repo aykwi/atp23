@@ -1124,3 +1124,28 @@ html[data-page='quiz'] .question-actions .button:hover:not(:disabled) { border-r
 @keyframes history-point-breathe { 0%, 100% { opacity: .2; transform: scale(.8); } 50% { opacity: .6; transform: scale(1.15); } }
 html[data-background-paused='true'] .history-overview::before, html[data-background-paused='true'] .trend-sheen, html[data-background-paused='true'] .trend-halo { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .trend-sheen { display: none; } .trend-halo { opacity: .25; } }
+
+/* Pool selection uses the same compact, tactile controls as test settings. */
+.pool-picker { margin: 0 0 24px; }
+.pool-picker h2 { margin-bottom: 12px; font-size: 16px; }
+.pool-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.pool-option { display: flex; align-items: center; gap: 10px; min-height: 62px; padding: 14px 18px; border-radius: 20px; background: var(--container); color: var(--on-surface); text-align: left; font-size: 15px; font-weight: 750; transition: background 180ms var(--ease-out), color 180ms var(--ease-out), border-radius 220ms var(--ease-out), transform 180ms var(--ease-out); }
+.pool-option.selected { background: var(--primary); color: var(--on-primary); }
+.pool-check { width: 20px; height: 20px; flex-shrink: 0; display: grid; place-items: center; }
+.pool-check .icon { width: 20px; height: 20px; opacity: 0; transform: scale(.5); transition: opacity 180ms var(--ease-out), transform 220ms var(--ease-out); }
+.pool-option.selected .pool-check .icon { opacity: 1; transform: scale(1); }
+.pool-size { margin-left: auto; font-size: 13px; font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) {
+  .pool-option:hover { background: var(--container-high); border-radius: 13px; transform: translateY(-2px); }
+  .pool-option.selected:hover { background: var(--primary); }
+}
+@media (max-width: 700px) {
+  .pool-options { grid-template-columns: 1fr; gap: 6px; }
+  .pool-option { min-height: 48px; padding: 10px 15px; border-radius: 16px; }
+  .pool-picker { margin-bottom: 18px; }
+  .question-top { flex-wrap: wrap; gap: 8px; }
+  .source-label { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pool-option, .pool-check .icon { transition: none; }
+}

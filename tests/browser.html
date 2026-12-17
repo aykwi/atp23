@@ -211,6 +211,49 @@ try {
   { const previousDocument = doc(); frame.contentWindow.location.reload(); await wait(() => doc() !== previousDocument, 'corrupt reload'); }
   await wait(() => query('#question-count'), 'corrupt session recovery');
   assert(!query('[data-action="resume"]'), 'Malformed saved progress recovers to a working home');
+  await click('[data-action="pool"][data-value="zhanekeshova"]');
+  input(999);
+  assert(query('#question-count').value === '70' && query('#count-range').max === '70', 'New pool limits both count controls to 70');
+  assert(!query('.preset[data-value="80"]'), 'New pool has no oversized presets');
+  for (const width of [320, 390, 768]) {
+    frame.style.width = width + 'px';
+    await new Promise(resolve => setTimeout(resolve, 30));
+    assert(doc().documentElement.scrollWidth <= width, 'New pool fits ' + width + 'px');
+  }
+  frame.style.width = '1440px';
+
+  { const previousDocument = doc(); frame.contentWindow.location.reload(); await wait(() => doc() !== previousDocument, 'pool reload'); }
+  await wait(() => query('#question-count'), 'pool restored');
+  assert(query('[data-action="pool"][data-value="zhanekeshova"]').getAttribute('aria-pressed') === 'true', 'Pool selection survives reload');
+  await click('[data-action="count"][data-value="70"]');
+  await click('[data-action="start"]');
+  assert(state().poolId === 'zhanekeshova' && state().questions.length === 70 && state().questions.every(q => q.pool === 'zhanekeshova'), 'New pool starts without old questions');
+  const shortIndex = state().questions.findIndex(q => q.answers.length === 3);
+  await click(`[data-action="jump"][data-value="${shortIndex}"]`);
+  assert(doc().querySelectorAll('.answer').length === 3 && query('.keyboard-hint').textContent.includes('1–3'), 'Three-option questions render with matching shortcuts');
+  assert(query('.source-label').textContent.includes('Жанекешова Г.'), 'Question identifies its source');
+  frame.style.width = '320px'; frame.style.height = '568px';
+  await new Promise(resolve => setTimeout(resolve, 30));
+  assert(doc().documentElement.scrollWidth <= 320 && query('.question-actions').getBoundingClientRect().bottom <= 569, 'New source labels and question controls fit small phones');
+  frame.style.width = '1440px'; frame.style.height = '1100px';
+
+  await click('[data-action="finish"]'); await click('[data-action="confirm-finish"]');
+  assert(query('.result-chip').textContent.includes('Жанекешова Г.'), 'Result retains the selected pool');
+  await click('[data-action="new"]');
+  await click('[data-action="pool"][data-value="fazolaeva"]');
+  const oldMistakes = Number(query('.mistakes-button span').textContent);
+  await click('[data-action="pool"][data-value="zhanekeshova"]');
+  assert(Number(query('.mistakes-button span').textContent) === 70, 'Home mistakes are scoped to the selected pool');
+  await click('[data-action="mistakes"]');
+  assert(state().questions.length === 70 && state().questions.every(q => q.pool === 'zhanekeshova'), 'Repeat mistakes respects the selected pool');
+  await click('[data-action="exit"]'); await click('[data-action="leave-home"]');
+  await click('[data-action="pool"][data-value="all"]');
+  assert(query('#question-count').max === '226', 'All pool exposes all 226 questions');
+  assert(Number(query('.mistakes-button span').textContent) === oldMistakes + 70, 'All pool combines mistakes from both sources');
+  await click('[data-action="count"][data-value="226"]');
+  await click('[data-action="start"]'); await click('[data-action="confirm-start"]');
+  assert(state().poolId === 'all' && state().questions.length === 226 && new Set(state().questions.map(q => q.pool)).size === 2, 'Combined attempt includes both pools');
+  assert(new Set(state().questions.map(q => q.id)).size === 226, 'Combined questions have no ID collisions');
   if (frame.contentWindow.matchMedia('(prefers-reduced-motion: reduce)').matches) assert(doc().getAnimations().length === 0, 'Reduced motion disables spatial animations');
   assert(errors.length === 0, 'No browser JavaScript errors');
   report.textContent = JSON.stringify({ status: 'PASS', checks }, null, 2);

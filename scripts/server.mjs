@@ -9,7 +9,7 @@ createServer(async (req, res) => {
     const path = resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
     if (path !== root && !path.startsWith(root + sep)) { res.writeHead(403).end(); return; }
     const target = path === root || req.url === '/' ? resolve(root, 'index.html') : path;
-    if (!['index.html', 'styles.css', 'app.js', 'effects.js', 'engine.js', 'questions.json', 'favicon.svg', 'manrope-cyrillic.woff2', 'manrope-latin.woff2', 'tests/browser.html'].includes(target.slice(root.length + 1))) { res.writeHead(404).end(); return; }
+    if (!['index.html', 'styles.css', 'app.js', 'effects.js', 'engine.js', 'questions.json', 'questions-zhanekeshova.json', 'favicon.svg', 'manrope-cyrillic.woff2', 'manrope-latin.woff2', 'tests/browser.html'].includes(target.slice(root.length + 1))) { res.writeHead(404).end(); return; }
     res.writeHead(200, { 'Content-Type': types[extname(target)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
     res.end(await readFile(target));
   } catch { res.writeHead(404).end('Not found'); }
